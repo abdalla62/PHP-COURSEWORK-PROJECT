@@ -1,0 +1,13 @@
+<?php
+session_start();
+include "../../auth/guard.php";
+onlyAdmin();
+
+include "../../config/db.php";
+
+$id = $_GET['id'];
+
+mysqli_query($conn, "DELETE FROM users WHERE id=$id");
+
+header("Location: users.php");
+exit();
